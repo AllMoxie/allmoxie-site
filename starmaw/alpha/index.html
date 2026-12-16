@@ -45,14 +45,11 @@ ol li{margin:4px 0}
       <span class="hint">The Google account your Android phone uses for the Play Store (usually a Gmail address).</span>
       <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@gmail.com">
     </div>
-    <div>
-      <label for="name">What should we call you? <span class="hint" style="display:inline">(optional)</span></label>
-      <input id="name" name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="Nickname">
-    </div>
     <input class="hp" id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="check"><input id="ok" type="checkbox" required> <span>I have an Android phone, and I'm fine with All Moxie keeping this email to add me to the test. See the <a href="/starmaw/privacy/">privacy policy</a>.</span></label>
+    <label class="check"><input id="ok" type="checkbox" required> <span>I have an Android phone, and I'm fine with All Moxie adding this email to the private tester list.</span></label>
     <button id="go" type="submit">JOIN THE ALPHA</button>
     <p id="msg" role="status"></p>
+    <p class="hint">Your email only goes onto the private tester list Google Play uses to let you install the test. We don't store it anywhere else or email you, we never sell or share it, and we remove it when the alpha ends or whenever you ask at <a href="mailto:support@allmoxie.net">support@allmoxie.net</a>. <a href="/starmaw/privacy/">Privacy policy</a>.</p>
   </form>
   <div id="done">
     <p class="big">You're on the list.</p>
@@ -90,7 +87,7 @@ ol li{margin:4px 0}
     fetch(ENDPOINT, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ key: 'starmaw-alpha-v1', email: email, name: document.getElementById('name').value.trim() })
+      body: JSON.stringify({ key: 'starmaw-alpha-v1', email: email })
     }).then(function () {
       f.style.display = 'none'; document.getElementById('done').style.display = 'block';
     }).catch(function () {
